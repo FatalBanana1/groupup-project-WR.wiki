@@ -1,4 +1,5 @@
- Github Wiki Link:
+Redux state pseudocode:
+
 
 ```js
 
