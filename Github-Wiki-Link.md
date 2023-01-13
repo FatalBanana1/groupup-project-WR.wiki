@@ -1,5 +1,7 @@
  Github Wiki Link:
 
+```js
+
 store = {
   session: {},
   groups: {
@@ -47,3 +49,4 @@ store = {
     },
   },
 };
+```
