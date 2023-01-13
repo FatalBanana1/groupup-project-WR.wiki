@@ -1,6 +1,6 @@
 Welcome to the Groupup wiki!
 
-1-Feature document outlining 2 MVP features as well as any additional features.
+1-Feature document outlining 2 features.
 
 2-API routes documentation.
 
