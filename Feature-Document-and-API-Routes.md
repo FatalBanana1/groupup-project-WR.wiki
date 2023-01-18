@@ -29,6 +29,9 @@ Feature document outlining 2 MVP features.
 * GET: Get All Groups by Current User
 * Route: /api/groups/current
 
+* GET: Get All Members of a Group
+* Route: /api/groups/:groupId/members
+
 3. Delete:
 * DELETE: Delete a Group Membership
 * Route: /api/groups/:groupId/membership
