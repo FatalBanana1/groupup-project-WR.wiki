@@ -26,7 +26,7 @@ Feature document outlining 2 MVP features.
 * Route: /api/groups/:groupId/membership
 
 2. Read: 
-* GET: Get All Groups by Current User
+* GET: Get All Members by Group
 * Route: /api/groups/current
 
 * GET: Get All Members of a Group
