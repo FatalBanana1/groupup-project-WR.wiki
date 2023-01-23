@@ -431,6 +431,8 @@ Deletes an existing group.
     }
     ```
 
+## MEMBERSHIPS
+
 ### Request a Membership for a Group based on the Group's id
 
 Request a new membership for a group specified by id.
