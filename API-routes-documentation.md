@@ -250,14 +250,159 @@ Returns all the groups.
     }
     ```
 
-### Get all Groups joined or organized by the Current User
+### Create a Group
 
-Returns all the groups.
+Creates and returns a new group.
 
 * Require Authentication: true
 * Request
-  * Method: GET
-  * URL: /api/groups/current
+  * Method: POST
+  * URL: /api/groups
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Evening Tennis on the Water",
+      "about": "Enjoy rounds of tennis with a tight-nit group of people on the water facing the Brooklyn Bridge. Singles or doubles.",
+      "type": "In person",
+      "private": true,
+      "city": "New York",
+      "state": "NY",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "organizerId": 1,
+      "name": "Evening Tennis on the Water",
+      "about": "Enjoy rounds of tennis with a tight-nit group of people on the water facing the Brooklyn Bridge. Singles or doubles.",
+      "type": "In person",
+      "private": true,
+      "city": "New York",
+      "state": "NY",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name must be 60 characters or less",
+        "about": "About must be 50 characters or more",
+        "type": "Type must be 'Online' or 'In person'",
+        "private": "Private must be a boolean",
+        "city": "City is required",
+        "state": "State is required",
+      }
+    }
+    ```
+
+### Edit a Group
+
+Updates and returns an existing group.
+
+* Require Authentication: true
+* Require proper authorization: Group must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/groups/:groupId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Evening Tennis on the Water",
+      "about": "Enjoy rounds of tennis with a tight-nit group of people on the water facing the Brooklyn Bridge. Singles or doubles.",
+      "type": "In person",
+      "private": true,
+      "city": "New York",
+      "state": "NY",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "organizerId": 1,
+      "name": "Evening Tennis on the Water",
+      "about": "Enjoy rounds of tennis with a tight-nit group of people on the water facing the Brooklyn Bridge. Singles or doubles.",
+      "type": "In person",
+      "private": true,
+      "city": "New York",
+      "state": "NY",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name must be 60 characters or less",
+        "about": "About must be 50 characters or more",
+        "type": "Type must be 'Online' or 'In person'",
+        "private": "Private must be a boolean",
+        "city": "City is required",
+        "state": "State is required",
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Group with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Group couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Group
+
+Deletes an existing group.
+
+* Require Authentication: true
+* Require proper authorization: Group must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/groups/:groupId
   * Body: none
 
 * Successful Response
@@ -268,21 +413,253 @@ Returns all the groups.
 
     ```json
     {
-      "Groups":[
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Group with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Group couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Request a Membership for a Group based on the Group's id
+
+Request a new membership for a group specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/groups/:groupId/membership
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "memberId": 2,
+      "status": "pending"
+    }
+    ```
+
+* Error response: Couldn't find a Group with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Group couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Current User already has a pending membership
+  for the group
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Membership has already been requested",
+      "statusCode": 400
+    }
+    ```
+
+* Error response: Current User is already an accepted member of the group
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User is already a member of the group",
+      "statusCode": 400
+    }
+    ```
+### Get all Members of a Group specified by its id
+
+Returns the members of a group specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/groups/:groupId/members
+  * Body: none
+
+* Successful Response: If you ARE the organizer or a co-host of the group. Shows
+  all members and their statuses.
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Members": [
         {
-          "id": 1,
-          "organizerId": 1,
-          "name": "Evening Tennis on the Water",
-          "about": "Enjoy rounds of tennis with a tight-nit group of people on the water facing the Brooklyn Bridge. Singles or doubles.",
-          "type": "In person",
-          "private": true,
-          "city": "New York",
-          "state": "NY",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "numMembers": 10,
-          "previewImage": "image url",
-        }
+          "id": 2,
+          "firstName": "Clark",
+          "lastName": "Adams",
+          "Membership": {
+            "status": "co-host"
+          },
+        },
+        {
+          "id": 3,
+          "firstName": "John",
+          "lastName": "Smith",
+          "Membership": {
+            "status": "member"
+          },
+        },
+        {
+          "id": 4,
+          "firstName": "Jane",
+          "lastName": "Doe",
+          "Membership": {
+            "status": "pending"
+          },
+        },
       ]
     }
     ```
+
+* Successful Response: If you ARE NOT the organizer of the group. Shows only
+  members that don't have a status of "pending".
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Members": [
+        {
+          "id": 2,
+          "firstName": "Clark",
+          "lastName": "Adams",
+          "Membership": {
+            "status": "co-host"
+          },
+        },
+        {
+          "id": 3,
+          "firstName": "John",
+          "lastName": "Smith",
+          "Membership": {
+            "status": "member"
+          },
+        },
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Group with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Group couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete membership to a group specified by id
+
+Delete a membership to a group specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Current User must be the host of the group, or
+  the user whose membership is being deleted
+* Request
+  * Method: DELETE
+  * URL: /api/groups/:groupId/membership
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "memberId": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted membership from group"
+    }
+    ```
+
+* Error response: Couldn't find a User with the specified memberId
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "memberId": "User couldn't be found"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Group with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Group couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Membership does not exist for this User
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Membership does not exist for this User",
+      "statusCode": 404
+    }
+    ```
+
+
+
+
