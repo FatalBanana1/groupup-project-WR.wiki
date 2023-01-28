@@ -32,18 +32,17 @@ store = {
         },
       },
     },
-    // In this slice we have much more info about the event than in the allEvents slice.
+    // more info about the event
     singleEvent: {
       eventData,
       Group: {
         groupData,
       },
-      // Note that venue here will have more information than venue did in the all events slice. (Refer to your API Docs for more info)
+      // venue with more information
       Venue: {
         venueData,
       },
       EventImages: [imagesData],
-      // These would be extra features, not required for your first 2 CRUD features
       Members: [membersData],
       Attendees: [attendeeData],
     },
