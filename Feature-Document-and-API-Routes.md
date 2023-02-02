@@ -1,4 +1,4 @@
-Feature document outlining 2 MVP features.
+Feature document.
 
 ## Feature 1: Groups
 
