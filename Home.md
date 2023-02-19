@@ -5,3 +5,5 @@ Welcome to the Groupup wiki!
 2-API routes documentation.
 
 3-Database schema image.
+
+4-Redux Store Shape
